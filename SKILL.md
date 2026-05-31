@@ -1,10 +1,25 @@
 ---
 name: prd2html
 description: >
-  将PRD文档转化为品牌级交互式HTML可视化页面。触发词：PRD转HTML、PRD可视化、PRD交互页面、生成网页。
-  自动读取PRD、分析调性、匹配视觉风格，生成含动态SVG动画和交互解构模块的完整HTML。
-  内置10套大类+9套风格+7种交互模板（references/按需加载），单次调用生成完整交付。
+  将PRD文档转化为品牌级交互式HTML可视化页面。自动读取PRD、分析调性、匹配视觉风格，
+  生成含动态SVG动画和交互解构模块的完整HTML。内置10套大类+9套风格+7种交互模板。
 allowed-tools: Read, Write, Bash
+triggers:
+  - PRD转HTML
+  - PRD可视化
+  - PRD交互页面
+  - 生成网页
+  - 文档转网页
+  - prd to html
+  - prd to web
+commands:
+  - 读取PRD文档，提取文本、图片、章节大纲
+  - 分析PRD调性，匹配视觉风格（10大类 × 9套设计系统）
+  - 检测品牌信息，搜索品牌色/VI/设计语言
+  - 执行交互式决策树（视觉定位/品牌色系/风格参考/Hero策略/交互模块）
+  - 并行派发子代理生成CSS设计系统、SVG架构图、交互模块
+  - 以单文件HTML输出（所有CSS/JS内联）
+  - 内置质量检查：SVG完整性验证、导航锚点验证、响应式断点验证
 ---
 
 # PRD2HTML — PRD可视化引擎

@@ -136,12 +136,6 @@ prd2html-skill/
 git clone https://github.com/WYY-gogogo/prd2html-skill.git ~/.workbuddy/skills/prd2html
 ```
 
-然后在 WorkBuddy 对话中说：
-
-```
-把这份 PRD 转成 HTML：@/path/to/PRD.pdf
-```
-
 ### 作为 OpenClaw Skill 安装
 
 ```bash

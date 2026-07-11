@@ -1,8 +1,7 @@
 ---
 name: prd2html
-description: >
-  将PRD文档转化为品牌级交互式HTML可视化页面。自动读取PRD、分析调性、匹配视觉风格，
-  生成含动态SVG动画和交互解构模块的完整HTML。内置10套大类+9套风格+7种交互模板。
+version: "1.1.0"
+description: "将PRD文档转化为品牌级交互式HTML可视化页面。自动读取PRD、分析调性、匹配视觉风格，生成含动态SVG动画和交互解构模块的完整HTML。内置10套大类+9套风格+7种交互模板。"
 allowed-tools: Read, Write, Bash
 triggers:
   - PRD转HTML
@@ -20,6 +19,7 @@ commands:
   - 并行派发子代理生成CSS设计系统、SVG架构图、交互模块
   - 以单文件HTML输出（所有CSS/JS内联）
   - 内置质量检查：SVG完整性验证、导航锚点验证、响应式断点验证
+disable: false
 ---
 
 # PRD2HTML — PRD可视化引擎
@@ -167,7 +167,7 @@ Agent({ name: "interact", run_in_background: true, prompt: "读取以下模板�
 ```
 
 **每个 prompt 必须包含（🔴 缺一不可）：**
-1. 要读取的 reference 文件绝对路径（`C:/Users/.../references/category-*.md` 等）
+1. 要读取的 reference 文件相对路径（相对于本 Skill 根目录，如 `references/category-*.md`）
 2. 主代理从 Phase 0/1 获取的参数（品牌色号、章节大纲、概念类型→模板映射）
 3. 输出格式要求
 
@@ -189,7 +189,7 @@ Agent({ name: "interact", run_in_background: true, prompt: "读取以下模板�
 | 架构图/流程图 SVG | ✅ 分派 | 从 PRD 描述→SVG，完全独立，上下文重 |
 | 交互模块 | ✅ 分派 | 7 种模板独立，按需选择分派 1~3 个 |
 
-> 如果不支持子代理 → 降级为，主代理自行顺序执行完成所有模块。
+> 如果不支持子代理 → 降级为顺序执行，主代理自行完成所有模块。
 
 #### 加载路由表
 

@@ -1,0 +1,9 @@
+# 测试产物与缓存（不随仓库提交）
+tests/results/
+tests/__pycache__/
+tests/.pytest_cache/
+tests/assertions/__pycache__/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
